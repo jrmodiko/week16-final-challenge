@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Bank Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <header>
+            <h1>World Development Dashboard</h1>
+            <p>Live global data explorer using purely native code and native charts.</p>
+        </header>
+
+        <section class="controls-panel">
+            <div class="grid-layout">
+                <div class="control-group">
+                    <label>Select Country</label>
+                    <select id="countrySelect" class="form-input"></select>
+                </div>
+
+                <div class="control-group">
+                    <label>Focus Indicator</label>
+                    <select id="indicatorSelect" class="form-input">
+                        <option value="SP.POP.TOTL" selected>Total Population</option>
+                        <option value="NY.GDP.MKTP.CD">GDP (Current US$)</option>
+                        <option value="NY.GDP.PCAP.CD">GDP Per Capita</option>
+                        <option value="SL.UEM.TOTL.ZS">Unemployment Rate (%)</option>
+                        <option value="FP.CPI.TOTL.ZG">Inflation (%)</option>
+                        <option value="SP.DYN.LE00.IN">Life Expectancy</option>
+                        <option value="SP.DYN.IMRT.IN">Infant Mortality</option>
+                        <option value="SE.SEC.ENRR">School Enrollment</option>
+                        <option value="EN.ATM.CO2E.PC">CO₂ per Capita</option>
+                        <option value="EG.ELC.ACCS.ZS">Electricity Access</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Date Range</label>
+                    <div class="date-range-container">
+                        <input type="number" id="startYear" value="2000" class="form-input text-center">
+                        <span>—</span>
+                        <input type="number" id="endYear" value="2024" class="form-input text-center">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <button id="searchBtn" class="submit-btn">Search Data</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="loadingState" class="loading-state hidden">
+            <div class="spinner"></div>
+            <p>Fetching live database indicators...</p>
+        </div>
+
+        <main id="dashboardContent" class="dashboard-content">
+            <div>
+                <h2 class="section-title">Latest Overview Cards</h2>
+                <div id="cardsGrid" class="cards-grid"></div>
+            </div>
+
+            <div class="data-visualization-split">
+                <div class="panel">
+                    <h3 class="section-title" style="font-size: 0.95rem;">Trend Line</h3>
+                    <div class="chart-container">
+                        <!-- Standard HTML5 Canvas element instead of Chart.js -->
+                        <canvas id="trendsChart" width="600" height="320"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel" style="display: flex; flex-direction: column;">
+                    <h3 class="section-title" style="font-size: 0.95rem;">Historical Data Log</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Country</th>
+                                    <th class="text-center">Year</th>
+                                    <th class="text-right">Value</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
